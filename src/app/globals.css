@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-quicksand), system-ui, sans-serif;
+  --font-ui: var(--font-poppins), system-ui, sans-serif;
+  --font-handwriting: var(--font-caveat), cursive;
+
+  --color-brand-orange: #f76703;
+  --color-brand-orange-hover: #ff7414;
+  --color-brand-orange-edge: #c45200;
+  --color-brand-blue: #1cb0f6;
+  --color-brand-yellow: #ffc700;
+  --color-brand-green: #58cc02;
+  --color-brand-green-dark: #46a302;
+  --color-brand-green-soft: #f0fbe8;
+  --color-brand-ink: #1a1a2e;
+  --color-brand-nav: #25293e;
+  --color-brand-muted: #4c5266;
+  --color-brand-highlighter: #ffe14d;
+  --color-brand-border: #e5e9f0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: #ffffff;
+}
+
+/* Bayangan elevasi & pantulan tepi atas pill frosted glass saat di-scroll */
+.navbar-pill-scrolled {
+  box-shadow:
+    0 12px 32px -6px rgba(26, 26, 46, 0.12),
+    0 4px 12px -2px rgba(26, 26, 46, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Bayangan dropdown bahasa yang lembut */
+.lang-dropdown-shadow {
+  box-shadow: 0 12px 32px rgba(26, 26, 46, 0.09);
+}
+
+/* Tombol taktil solid oranye sesuai computed box-shadow: rgb(196, 82, 0) 0px 5px 0px 0px */
+.btn-tactile-orange,
+.btn-tactile-orange-sm {
+  background-color: var(--color-brand-orange);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-tactile-orange {
+  box-shadow: 0 5px 0 0 var(--color-brand-orange-edge);
+}
+
+.btn-tactile-orange:hover {
+  background-color: var(--color-brand-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 0 var(--color-brand-orange-edge);
+}
+
+.btn-tactile-orange:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 var(--color-brand-orange-edge);
+}
+
+.btn-tactile-orange-sm {
+  box-shadow: 0 3px 0 0 var(--color-brand-orange-edge);
+}
+
+.btn-tactile-orange-sm:hover {
+  background-color: var(--color-brand-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 var(--color-brand-orange-edge);
+}
+
+.btn-tactile-orange-sm:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--color-brand-orange-edge);
+}
+
+/* Badge FITUR UNGGULAN: matte hangat tanpa glow menyilaukan */
+.feature-badge-matte {
+  background-image: linear-gradient(135deg, #f26503 0%, #e85c00 100%);
+  box-shadow: 0 2px 8px rgba(26, 26, 46, 0.1);
+}
+
+.feature-summary-paper {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 31px,
+    rgb(227, 238, 248) 31px,
+    rgb(227, 238, 248) 32px
+  );
+}
+
+.feature-card-shadow {
+  box-shadow:
+    0 16px 38px -14px rgba(26, 26, 46, 0.09),
+    0 2px 8px rgba(26, 26, 46, 0.04);
+}
+
+.feature-card-dark-shadow {
+  box-shadow:
+    0 24px 48px -14px rgba(26, 26, 46, 0.32),
+    0 6px 16px rgba(26, 26, 46, 0.14);
+}
+
+.feature-tilt-summary,
+.feature-tilt-tutor,
+.feature-tilt-flashcard,
+.feature-tilt-quiz {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1024px) {
+  /* Card 01 hampir lurus */
+  .feature-tilt-summary {
+    transform: rotate(-0.25deg);
+  }
+  .feature-tilt-summary:hover {
+    transform: translateY(-3px) rotate(0deg);
+  }
+
+  /* Card 02 Tutor AI 24/7 tegak lurus & statis */
+  .feature-tilt-tutor {
+    transform: rotate(0deg);
+  }
+
+  /* Card 03 miring kiri halus */
+  .feature-tilt-flashcard {
+    transform: rotate(-1deg);
+  }
+  .feature-tilt-flashcard:hover {
+    transform: translateY(-3px) rotate(0deg);
+  }
+
+  /* Card 04 miring kanan halus (garis hijau miring turun ke kanan) */
+  .feature-tilt-quiz {
+    transform: rotate(0.8deg);
+  }
+  .feature-tilt-quiz:hover {
+    transform: translateY(-3px) rotate(0deg);
+  }
+}
+
+/* Hanya untuk interaksi dropdown bahasa (tanpa animasi saat page refresh) */
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdownIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes digitRoll {
+  from {
+    transform: translateY(var(--roll-from));
+  }
+  to {
+    transform: translateY(var(--roll-to));
+  }
+}
+
+@keyframes slotEnter {
+  from {
+    max-width: 0;
+    opacity: 0;
+  }
+  to {
+    max-width: var(--slot-width, 1.1ch);
+    opacity: 1;
+  }
+}
+
+@keyframes slotExit {
+  from {
+    max-width: var(--slot-width, 1.1ch);
+    opacity: 1;
+  }
+  to {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes metaSwap {
+  from {
+    opacity: 0;
+    transform: translateY(var(--swap-from, 4px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.digit-roll-window {
+  display: inline-block;
+  height: 1.16em;
+  line-height: 1.16em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 82%,
+    transparent 100%
+  );
+}
+
+.digit-roll-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: digitRoll var(--roll-duration, 380ms)
+    cubic-bezier(0.16, 1, 0.3, 1) var(--roll-delay, 0ms) both;
+}
+
+.digit-roll-cell {
+  display: block;
+  height: 1.16em;
+  line-height: 1.16em;
+  text-align: center;
+}
+
+.slot-enter {
+  display: inline-flex;
+  overflow: hidden;
+  animation: slotEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slot-exit {
+  display: inline-flex;
+  overflow: hidden;
+  animation: slotExit 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.meta-swap {
+  display: inline-block;
+  animation: metaSwap 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes demoSceneIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes demoFileIn {
+  from {
+    opacity: 0.15;
+    transform: translate3d(0, 6px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes demoClickRing {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1.9);
+  }
+}
+
+@keyframes demoConfetti {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(var(--cf-x), var(--cf-y), 0) scale(1.15)
+      rotate(var(--cf-r));
+  }
+  72% {
+    opacity: 0.95;
+    transform: translate3d(
+        calc(var(--cf-x) * 1.25),
+        calc(var(--cf-y) + 46px),
+        0
+      )
+      scale(1.02) rotate(calc(var(--cf-r) * 1.8));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(var(--cf-x) * 1.4),
+        calc(var(--cf-y) + 128px),
+        0
+      )
+      scale(0.85) rotate(calc(var(--cf-r) * 2.6));
+  }
+}
+
+.demo-scene-in {
+  animation: demoSceneIn 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.demo-file-in {
+  animation: demoFileIn 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.demo-click-ring {
+  animation: demoClickRing 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.demo-confetti {
+  animation: demoConfetti 1450ms cubic-bezier(0.16, 1, 0.3, 1) var(--cf-d, 0ms)
+    forwards;
+}
+
+@keyframes trustedMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.trusted-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.trusted-marquee-track {
+  animation: trustedMarquee 48s linear infinite;
+}
+
+.trusted-marquee-mask:hover .trusted-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-dropdown-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .digit-roll-track,
+  .slot-enter,
+  .slot-exit,
+  .meta-swap,
+  .demo-scene-in,
+  .demo-file-in,
+  .demo-click-ring,
+  .demo-confetti,
+  .trusted-marquee-track {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .slot-exit,
+  .demo-click-ring,
+  .demo-confetti {
+    display: none;
+  }
+  .feature-tilt-summary,
+  .feature-tilt-tutor,
+  .feature-tilt-flashcard,
+  .feature-tilt-quiz {
+    transition: none;
+    transform: none;
+  }
+}
