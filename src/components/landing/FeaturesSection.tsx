@@ -141,24 +141,26 @@ export function FeaturesSection() {
               <div className="mt-auto flex flex-col">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none relative mt-6 mb-2 flex items-center justify-center py-2"
+                  className="pointer-events-none relative mt-6 mb-2 flex flex-col items-center justify-center py-2"
                 >
-                  <div className="relative flex size-44 items-center justify-center sm:size-48">
-                    <div className="absolute size-36 translate-y-1.5 rounded-full bg-[#2a284e]/55 sm:size-38" />
-                    <Image
-                      src="/assets/mascot/kiko-books.png"
-                      alt=""
-                      width={512}
-                      height={512}
-                      loading="eager"
-                      draggable={false}
-                      className="relative z-10 size-42 object-contain select-none sm:size-46"
-                    />
-                  </div>
+                  <div className="flex w-fit flex-col items-center">
+                    <span className="font-handwriting relative z-20 mb-1 translate-x-6 -rotate-2 text-[20px] leading-none font-bold text-[#f7d86a] sm:translate-x-8 sm:text-[21px]">
+                      ayo bahas pelan-pelan!
+                    </span>
 
-                  <span className="font-handwriting absolute top-6 right-1 rotate-11 text-[19px] font-bold text-[#f7d86a] sm:right-2 sm:text-[21px]">
-                    ayo bahas pelan-pelan!
-                  </span>
+                    <div className="relative flex size-44 items-center justify-center sm:size-48">
+                      <div className="absolute size-36 translate-y-1.5 rounded-full bg-[#2a284e]/55 sm:size-38" />
+                      <Image
+                        src="/assets/mascot/kiko-books.png"
+                        alt=""
+                        width={512}
+                        height={512}
+                        loading="eager"
+                        draggable={false}
+                        className="relative z-10 size-42 object-contain select-none sm:size-46"
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div
