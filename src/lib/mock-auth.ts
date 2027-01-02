@@ -32,6 +32,8 @@ export interface RegisterPayload {
 }
 
 export const EXISTING_MOCK_EMAIL = "habibie@example.com";
+export const MAX_NAME_LENGTH = 100;
+export const MAX_EMAIL_LENGTH = 150;
 
 export const MOCK_REGISTER_201: ApiSuccessResponse<AuthUser> = {
   success: true,
@@ -106,10 +108,14 @@ export async function mockRegister(
 
   if (!cleanName) {
     fieldErrors.name = "Nama wajib diisi";
+  } else if (cleanName.length > MAX_NAME_LENGTH) {
+    fieldErrors.name = `Nama maksimal ${MAX_NAME_LENGTH} karakter`;
   }
 
   if (!cleanEmail) {
     fieldErrors.email = "Email wajib diisi";
+  } else if (cleanEmail.length > MAX_EMAIL_LENGTH) {
+    fieldErrors.email = `Email maksimal ${MAX_EMAIL_LENGTH} karakter`;
   } else if (!EMAIL_PATTERN.test(cleanEmail)) {
     fieldErrors.email = MOCK_REGISTER_400.errors?.email ?? "Format email tidak valid";
   }

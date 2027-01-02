@@ -12,6 +12,8 @@ import {
 import {
   type AuthUser,
   EXISTING_MOCK_EMAIL,
+  MAX_EMAIL_LENGTH,
+  MAX_NAME_LENGTH,
   type RegisterMockScenario,
   mockRegister,
 } from "@/lib/mock-auth";
@@ -140,7 +142,7 @@ export function RegisterForm() {
               className="mt-0.5 size-5 shrink-0 text-brand-green-dark"
               strokeWidth={2.2}
             />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="text-[15px] font-semibold text-brand-ink">
                 {bannerMessage} (HTTP {statusCode})
               </p>
@@ -148,38 +150,38 @@ export function RegisterForm() {
                 Akun mock telah dibuat. Silakan lanjut masuk untuk mendapatkan
                 access token.
               </p>
-              <dl className="mt-3 space-y-1 rounded-xl border border-brand-green/25 bg-white px-3.5 py-2.5 text-[13px]">
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-brand-muted">Nama</dt>
-                  <dd className="font-medium text-brand-ink">
+              <dl className="mt-3 space-y-1.5 rounded-xl border border-brand-green/25 bg-white px-3.5 py-2.5 text-[13px]">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <dt className="shrink-0 text-brand-muted">Nama</dt>
+                  <dd className="min-w-0 max-w-full font-medium wrap-anywhere text-brand-ink">
                     {createdUser.name}
                   </dd>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-brand-muted">Email</dt>
-                  <dd className="truncate font-medium text-brand-ink">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <dt className="shrink-0 text-brand-muted">Email</dt>
+                  <dd className="min-w-0 max-w-full truncate font-medium text-brand-ink">
                     {createdUser.email}
                   </dd>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-brand-muted">Dibuat</dt>
-                  <dd className="font-medium text-brand-ink tabular-nums">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <dt className="shrink-0 text-brand-muted">Dibuat</dt>
+                  <dd className="min-w-0 max-w-full font-medium text-brand-ink tabular-nums">
                     {createdUser.created_at}
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <Link
                   href="/login"
-                  className="btn-tactile-orange-sm inline-flex h-10 items-center justify-center rounded-full px-5 text-[14px] font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40"
+                  className="btn-tactile-orange-sm inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-center text-[13.5px] leading-tight font-medium whitespace-nowrap text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40 sm:px-5 sm:text-[14px]"
                 >
                   Ke halaman Masuk
                 </Link>
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="inline-flex h-10 cursor-pointer items-center justify-center rounded-full border border-brand-border bg-white px-4 text-[13.5px] font-medium text-brand-ink transition-colors hover:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40"
+                  className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-brand-border bg-white px-4 py-2 text-[13.5px] leading-tight font-medium whitespace-nowrap text-brand-ink transition-colors hover:bg-neutral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40"
                 >
                   Uji daftar lagi
                 </button>
@@ -199,7 +201,7 @@ export function RegisterForm() {
                 className="mt-0.5 size-4.5 shrink-0 text-red-600"
                 strokeWidth={2.2}
               />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-semibold">
                   {bannerMessage} (HTTP {statusCode})
                 </p>
@@ -220,18 +222,24 @@ export function RegisterForm() {
           )}
 
           <div>
-            <label
-              htmlFor="register-name"
-              className="mb-1.5 block text-[13.5px] font-semibold text-brand-ink"
-            >
-              Nama lengkap
-            </label>
+            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+              <label
+                htmlFor="register-name"
+                className="text-[13.5px] font-semibold text-brand-ink"
+              >
+                Nama lengkap
+              </label>
+              <span className="shrink-0 text-[12px] text-brand-muted tabular-nums">
+                {name.length}/{MAX_NAME_LENGTH}
+              </span>
+            </div>
             <input
               ref={nameRef}
               id="register-name"
               name="name"
               type="text"
               autoComplete="name"
+              maxLength={MAX_NAME_LENGTH}
               value={name}
               disabled={isLoading}
               aria-invalid={Boolean(fieldErrors.name)}
@@ -261,18 +269,24 @@ export function RegisterForm() {
           </div>
 
           <div>
-            <label
-              htmlFor="register-email"
-              className="mb-1.5 block text-[13.5px] font-semibold text-brand-ink"
-            >
-              Email
-            </label>
+            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+              <label
+                htmlFor="register-email"
+                className="text-[13.5px] font-semibold text-brand-ink"
+              >
+                Email
+              </label>
+              <span className="shrink-0 text-[12px] text-brand-muted tabular-nums">
+                {email.length}/{MAX_EMAIL_LENGTH}
+              </span>
+            </div>
             <input
               ref={emailRef}
               id="register-email"
               name="email"
               type="email"
               autoComplete="email"
+              maxLength={MAX_EMAIL_LENGTH}
               value={email}
               disabled={isLoading}
               aria-invalid={Boolean(fieldErrors.email)}
