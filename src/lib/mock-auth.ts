@@ -154,3 +154,123 @@ export async function mockRegister(
     },
   };
 }
+
+export interface LoginUser {
+  id: number;
+  name: string;
+  email: string;
+  avatar_url: string | null;
+}
+
+export interface LoginData {
+  access_token: string;
+  user: LoginUser;
+}
+
+export type LoginMockScenario = "auto" | "200" | "400" | "401";
+
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export const MOCK_LOGIN_PASSWORD = "password123";
+
+export const MOCK_LOGIN_200: ApiSuccessResponse<LoginData> = {
+  success: true,
+  message: "Login berhasil",
+  data: {
+    access_token: "eyJhbGciOiJIUzI1NiIs...",
+    user: {
+      id: 1,
+      name: "Habibie",
+      email: "habibie@example.com",
+      avatar_url: null,
+    },
+  },
+};
+
+export const MOCK_LOGIN_400: ApiErrorResponse = {
+  success: false,
+  message: "Data yang dikirim tidak valid",
+  errors: {
+    email: "Email wajib diisi",
+    password: "Password wajib diisi",
+  },
+};
+
+export const MOCK_LOGIN_401: ApiErrorResponse = {
+  success: false,
+  message: "Email atau password salah",
+  errors: null,
+};
+
+export async function mockLogin(
+  payload: LoginPayload,
+  scenario: LoginMockScenario = "auto"
+): Promise<MockResult<LoginData>> {
+  await wait(700);
+
+  if (scenario === "400") {
+    return { status: 400, body: MOCK_LOGIN_400 };
+  }
+
+  if (scenario === "401") {
+    return { status: 401, body: MOCK_LOGIN_401 };
+  }
+
+  if (scenario === "200") {
+    return {
+      status: 200,
+      body: {
+        ...MOCK_LOGIN_200,
+        data: {
+          ...MOCK_LOGIN_200.data,
+          user: {
+            ...MOCK_LOGIN_200.data.user,
+            email:
+              payload.email.trim().toLowerCase() ||
+              MOCK_LOGIN_200.data.user.email,
+          },
+        },
+      },
+    };
+  }
+
+  const fieldErrors: Record<string, string> = {};
+  const cleanEmail = payload.email.trim().toLowerCase();
+
+  if (!cleanEmail) {
+    fieldErrors.email = MOCK_LOGIN_400.errors?.email ?? "Email wajib diisi";
+  } else if (cleanEmail.length > MAX_EMAIL_LENGTH) {
+    fieldErrors.email = `Email maksimal ${MAX_EMAIL_LENGTH} karakter`;
+  } else if (!EMAIL_PATTERN.test(cleanEmail)) {
+    fieldErrors.email =
+      MOCK_REGISTER_400.errors?.email ?? "Format email tidak valid";
+  }
+
+  if (!payload.password) {
+    fieldErrors.password =
+      MOCK_LOGIN_400.errors?.password ?? "Password wajib diisi";
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return {
+      status: 400,
+      body: {
+        success: false,
+        message: MOCK_LOGIN_400.message,
+        errors: fieldErrors,
+      },
+    };
+  }
+
+  if (
+    cleanEmail !== EXISTING_MOCK_EMAIL ||
+    payload.password !== MOCK_LOGIN_PASSWORD
+  ) {
+    return { status: 401, body: MOCK_LOGIN_401 };
+  }
+
+  return { status: 200, body: MOCK_LOGIN_200 };
+}
